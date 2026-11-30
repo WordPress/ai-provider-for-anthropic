@@ -36,7 +36,8 @@ class AnthropicTextGenerationModelTest extends TestCase
 
         $additionalData = $result->getAdditionalData();
         $this->assertSame(['web_search_requests' => 1], $additionalData['server_tool_use'] ?? null);
-        $this->assertArrayNotHasKey('usage', $additionalData);
+        $this->assertSame(10, $additionalData['usage']['input_tokens'] ?? null);
+        $this->assertSame(5, $additionalData['usage']['output_tokens'] ?? null);
         $this->assertSame(10, $result->getTokenUsage()->getPromptTokens());
         $this->assertSame(5, $result->getTokenUsage()->getCompletionTokens());
     }
