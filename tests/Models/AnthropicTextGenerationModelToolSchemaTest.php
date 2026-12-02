@@ -15,14 +15,14 @@ use WordPress\AnthropicAiProvider\Provider\AnthropicProvider;
 /**
  * Tests for how tool input schemas are prepared for the Anthropic API.
  *
- * @since n.e.x.t
+ * @since 1.0.6
  */
 class AnthropicTextGenerationModelToolSchemaTest extends TestCase
 {
     /**
      * Creates a model instance.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     private function createModel(): AnthropicTextGenerationModel
     {
@@ -35,7 +35,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     /**
      * Flattens a schema through the protected helper.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @param array<string, mixed> $schema The schema.
      * @return array<string, mixed>
@@ -54,7 +54,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     /**
      * Prepares tools through the protected method.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @param FunctionDeclaration $declaration The declaration.
      * @return array<int, array<string, mixed>>
@@ -73,7 +73,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     /**
      * Asserts the flattened schema has no root combinator and is stable.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @param array<string, mixed> $input  The original schema.
      * @param array<string, mixed> $result The flattened schema.
@@ -91,7 +91,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     /**
      * Builds an object schema with string properties.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @return array<string, mixed>
      */
@@ -106,7 +106,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testOneOfBranchesAreUnionedWithRequiredIntersected(): void
     {
@@ -125,7 +125,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testAnyOfBranchesAreFlattened(): void
     {
@@ -139,7 +139,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testAllOfRequiredIsUnioned(): void
     {
@@ -157,7 +157,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testNestedCombinatorsInPropertiesAreUntouched(): void
     {
@@ -175,7 +175,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testSchemaWithoutTopLevelCombinatorIsUnchanged(): void
     {
@@ -189,7 +189,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testNullParametersYieldEmptyObjectSchema(): void
     {
@@ -202,7 +202,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testPrepareToolsParamFlattensTopLevelCombinator(): void
     {
@@ -217,7 +217,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testAllOfContainingOneOfNeverReachesRoot(): void
     {
@@ -235,7 +235,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testAllOfContainingTwoOneOfsKeepsAllProperties(): void
     {
@@ -253,7 +253,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testNestedCombinatorsThroughPrepareToolsParam(): void
     {
@@ -271,7 +271,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testConstDiscriminatorsKeepEveryAlternative(): void
     {
@@ -292,7 +292,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testDifferentTypesForSamePropertyAreBothKept(): void
     {
@@ -313,7 +313,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testIdenticalPropertySchemasAreDeduplicated(): void
     {
@@ -328,7 +328,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testUnconstrainedBranchKeepsPropertyUnconstrained(): void
     {
@@ -347,7 +347,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testAllOfCombinesPropertySchemasWithAllOf(): void
     {
@@ -368,7 +368,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testParentPropertyIsCombinedWithBranchAlternatives(): void
     {
@@ -398,7 +398,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     /**
      * Enum values are no longer unioned, so loosely-equal but distinct values survive.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testMixedTypeEnumsKeepAllDistinctValues(): void
     {
@@ -423,7 +423,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testDisjunctionBranchKeywordsAreNotLiftedToRoot(): void
     {
@@ -454,7 +454,7 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testWooCommerceStyleDiscriminatorKeepsEveryProductType(): void
     {

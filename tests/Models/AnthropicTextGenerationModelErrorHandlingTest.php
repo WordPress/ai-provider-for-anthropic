@@ -18,14 +18,14 @@ use WordPress\AnthropicAiProvider\Provider\AnthropicProvider;
 /**
  * Tests that the model surfaces HTTP error responses correctly.
  *
- * @since n.e.x.t
+ * @since 1.0.6
  */
 class AnthropicTextGenerationModelErrorHandlingTest extends TestCase
 {
     /**
      * Creates a model instance wired with a test API key.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     private function createModel(): AnthropicTextGenerationModel
     {
@@ -40,7 +40,7 @@ class AnthropicTextGenerationModelErrorHandlingTest extends TestCase
     /**
      * Creates a mock transporter that returns the given response for every send() call.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     private function createTransporterReturning(Response $response): HttpTransporterInterface
     {
@@ -54,7 +54,7 @@ class AnthropicTextGenerationModelErrorHandlingTest extends TestCase
     /**
      * Builds the Anthropic-style JSON error body for the given error type and message.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @param string $type    The error type slug (e.g. 'overloaded_error').
      * @param string $message The human-readable error message.
@@ -74,7 +74,7 @@ class AnthropicTextGenerationModelErrorHandlingTest extends TestCase
     /**
      * A minimal prompt to trigger the HTTP layer without complex message setup.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @return list<UserMessage>
      */
@@ -86,7 +86,7 @@ class AnthropicTextGenerationModelErrorHandlingTest extends TestCase
     /**
      * When Anthropic returns HTTP 529, a ServerException is thrown with code 529.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testOverloadedResponseThrowsServerExceptionWithCode529(): void
     {
@@ -110,7 +110,7 @@ class AnthropicTextGenerationModelErrorHandlingTest extends TestCase
     /**
      * The exception message for a 529 response includes a human-readable "Overloaded" label.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testOverloadedResponseExceptionMessageContainsOverloaded(): void
     {
@@ -134,7 +134,7 @@ class AnthropicTextGenerationModelErrorHandlingTest extends TestCase
     /**
      * Other 5xx errors (e.g. 503 Service Unavailable) also surface as ServerException.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testServiceUnavailableResponseThrowsServerExceptionWithCode503(): void
     {

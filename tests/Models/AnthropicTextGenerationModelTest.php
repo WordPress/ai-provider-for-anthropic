@@ -26,7 +26,7 @@ class AnthropicTextGenerationModelTest extends TestCase
     /**
      * Tests that server tool usage from a single response reaches the result.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testServerToolUseIsKeptInAdditionalData(): void
     {
@@ -44,7 +44,7 @@ class AnthropicTextGenerationModelTest extends TestCase
     /**
      * Tests that server tool usage is summed across the legs of a paused turn.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testServerToolUseIsAccumulatedAcrossPausedTurns(): void
     {
@@ -64,7 +64,7 @@ class AnthropicTextGenerationModelTest extends TestCase
     /**
      * Tests that no server tool usage is reported when the API returns none.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testServerToolUseIsAbsentWhenNotReported(): void
     {
@@ -78,7 +78,7 @@ class AnthropicTextGenerationModelTest extends TestCase
     /**
      * Tests that server tool usage from an earlier leg survives a final leg that reports none.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testServerToolUseSurvivesFinalLegWithoutIt(): void
     {
@@ -96,7 +96,7 @@ class AnthropicTextGenerationModelTest extends TestCase
     /**
      * Tests that each server tool counter is accumulated independently.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testServerToolUseCountersAreAccumulatedIndependently(): void
     {
