@@ -8,7 +8,9 @@
 /composer.json
 /composer.lock
 /CREDITS.md
+/LICENSE
 /phpcs.xml.dist
 /phpstan.neon.dist
+/phpunit.xml.dist
 /README.md
 /vendor
