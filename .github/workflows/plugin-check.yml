@@ -44,6 +44,10 @@ jobs:
           # Exclude file_type because of the dev files present in the repository.
           exclude-checks: |
             file_type
+          # Exception messages are not output here; whatever displays them is responsible for escaping.
+          # The classes also run without WordPress, where the escaping functions do not exist.
+          ignore-codes: |
+            WordPress.Security.EscapeOutput.ExceptionNotEscaped
           exclude-directories: |
             .github
             .wordpress-org
