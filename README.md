@@ -1,6 +1,14 @@
 # AI Provider for Anthropic
 
-An Anthropic (Claude) provider for the [PHP AI Client](https://github.com/WordPress/php-ai-client) SDK. Works as both a Composer package and a WordPress plugin.
+![AI Provider for Anthropic](https://github.com/WordPress/ai-provider-for-anthropic/blob/trunk/.wordpress-org/banner-1544x500.png)
+
+![Required PHP Version](https://img.shields.io/wordpress/plugin/required-php/ai-provider-for-anthropic?label=Requires%20PHP) ![Required WordPress Version](https://img.shields.io/wordpress/plugin/wp-version/ai-provider-for-anthropic?label=Requires%20WordPress) ![WordPress Tested Up To](https://img.shields.io/wordpress/plugin/tested/ai-provider-for-anthropic?label=WordPress) [![GPL-2.0-or-later License](https://img.shields.io/github/license/wordpress/ai-provider-for-anthropic.svg)](https://github.com/WordPress/ai-provider-for-anthropic/blob/trunk/LICENSE.md?label=License)
+
+![WordPress.org Rating](https://img.shields.io/wordpress/plugin/rating/ai-provider-for-anthropic?label=WP.org%20Rating) ![WordPress Plugin Downloads](https://img.shields.io/wordpress/plugin/dt/ai-provider-for-anthropic?label=WP.org%20Downloads) ![WordPress Plugin Active Installs](https://img.shields.io/wordpress/plugin/installs/ai-provider-for-anthropic?label=WP.org%20Active%20Installs) [![WordPress Playground Demo](https://img.shields.io/wordpress/plugin/v/ai?logo=wordpress&logoColor=FFFFFF&label=Live%20Demo&labelColor=3858E9&color=3858E9)](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/WordPress/ai-provider-for-anthropic/trunk/.wordpress-org/blueprints/blueprint.json)
+
+[![PHPUnit](https://github.com/WordPress/ai-provider-for-anthropic/actions/workflows/phpunit.yml/badge.svg)](https://github.com/WordPress/ai-provider-for-anthropic/actions/workflows/phpunit.yml) [![Plugin Check](https://github.com/WordPress/ai-provider-for-anthropic/actions/workflows/plugin-check.yml/badge.svg)](https://github.com/WordPress/ai-provider-for-anthropic/actions/workflows/plugin-check.yml) [![Dependency Review](https://github.com/WordPress/ai-provider-for-anthropic/actions/workflows/dependency-review.yml/badge.svg)](https://github.com/WordPress/ai-provider-for-anthropic/actions/workflows/dependency-review.yml)
+
+> An Anthropic (Claude) provider for the [PHP AI Client](https://github.com/WordPress/php-ai-client) SDK. Works as both a Composer package and a WordPress plugin.
 
 ## Requirements
 
@@ -73,10 +81,6 @@ putenv('ANTHROPIC_API_KEY=your-api-key');
 
 In WordPress 7.0 and above, you can instead save the key under **Settings > Connectors**, or define an `ANTHROPIC_API_KEY` constant in `wp-config.php`. A key provided via the environment variable or constant takes precedence over one saved in the Connectors screen.
 
-### Maintainers
+## Maintainers
 
 Maintainers for this repo are [David Stone (@superdav42)](https://github.com/superdav42), [Felix Arntz (@felixarntz)](https://github.com/felixarntz), [Jason Adams (@JasonTheAdams)](https://github.com/JasonTheAdams), [Jeffrey Paul (@jeffpaul)](https://github.com/jeffpaul), and [Lauri Saarni (@saarnilauri)](https://github.com/saarnilauri); all can be reached using the [@WordPress/ai-provider-for-anthropic-maintainers](https://github.com/orgs/WordPress/teams/ai-provider-for-anthropic-maintainers) team.
-
-## License
-
-GPL-2.0-or-later
