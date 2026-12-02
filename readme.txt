@@ -1,8 +1,8 @@
 === AI Provider for Anthropic ===
 Contributors:      wordpressdotorg
 Tags:              ai, anthropic, claude, artificial-intelligence, connector
-Requires at least: 6.9
-Tested up to:      7.1
+Requires at least: 7.0
+Tested up to:      7.2
 Stable tag:        1.0.5
 Requires PHP:      7.4
 License:           GPL-2.0-or-later
@@ -26,8 +26,7 @@ Available models are dynamically discovered from the Anthropic API, including Cl
 **Requirements:**
 
 * PHP 7.4 or higher
-* For WordPress 6.9, the [wordpress/php-ai-client](https://github.com/WordPress/php-ai-client) package must be installed
-* For WordPress 7.0 and above, no additional changes are required
+* WordPress 7.0 or higher
 * Anthropic API key
 
 == Installation ==
