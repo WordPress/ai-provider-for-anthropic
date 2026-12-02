@@ -34,7 +34,7 @@ If you’d like a template to follow:
 
 ## Releasing
 
-The following can be copied into a [new, blank GitHub issue](https://github.com/WordPress/abilities/issues) whose title is formatted as `Release version X.Y.Z`.  Once the issue is submitted, the checklist in the body of the issue should be followed to release a new version of the Abilities package.  All references to `X.Y.Z` below should be updated to the actual release version number.
+The following can be copied into a [new, blank GitHub issue](https://github.com/WordPress/ai-provider-for-anthropic/issues) whose title is formatted as `Release version X.Y.Z`.  Once the issue is submitted, the checklist in the body of the issue should be followed to release a new version of the Abilities package.  All references to `X.Y.Z` below should be updated to the actual release version number.
 
 ```
 This issue is for tracking changes for the X.Y.Z release.  Target release date: **DD Month YYYY.**
