@@ -25,6 +25,9 @@ updates:
       semver-minor-days: 7
       semver-patch-days: 7
     versioning-strategy: increase
+    # The php-ai-client floor is what the "lowest dependencies" CI jobs test, so it is raised manually.
+    ignore:
+      - dependency-name: 'wordpress/php-ai-client'
     commit-message:
       prefix: 'fix'
       include: 'scope'
