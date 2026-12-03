@@ -1,0 +1,55 @@
+name: Plugin Check
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - trunk
+  pull_request:
+    types:
+      - opened
+      - synchronize
+
+# Cancels all previous workflow runs for pull requests that have not completed.
+concurrency:
+  # The concurrency group contains the workflow name and the branch name for pull requests
+  # or the commit hash for any other events.
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.head_ref || github.sha }}
+  cancel-in-progress: true
+
+# Disable permissions for all available scopes by default.
+# Any needed permissions should be configured at the job level.
+permissions: {}
+
+jobs:
+  plugin-check:
+    name: Run Plugin Check
+    runs-on: 'ubuntu-24.04'
+    if: ${{ github.repository == 'WordPress/ai-provider-for-anthropic' || github.event_name == 'pull_request' }}
+    permissions:
+      contents: read
+      pull-requests: write
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          show-progress: ${{ runner.debug == '1' && 'true' || 'false' }}
+          persist-credentials: false
+
+      - name: Run plugin check
+        uses: wordpress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
+        with:
+          wp-version: 'latest'
+          # Exclude file_type because of the dev files present in the repository.
+          exclude-checks: |
+            file_type
+          # Exception messages are not output here; whatever displays them is responsible for escaping.
+          # The classes also run without WordPress, where the escaping functions do not exist.
+          ignore-codes: |
+            WordPress.Security.EscapeOutput.ExceptionNotEscaped
+          exclude-directories: |
+            .github
+            .wordpress-org
+            tests
+          ignore-warnings: true
