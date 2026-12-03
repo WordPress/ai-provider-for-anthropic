@@ -14,14 +14,14 @@ use WordPress\AnthropicAiProvider\Metadata\AnthropicModelMetadataDirectory;
 /**
  * Tests for the Anthropic model metadata directory.
  *
- * @since n.e.x.t
+ * @since 1.0.6
  */
 class AnthropicModelMetadataDirectoryTest extends TestCase
 {
     /**
      * Parses a Models API response body through the protected method.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @param array<string, mixed> $body The response body.
      * @return array<string, ModelMetadata> Map of model ID to model metadata.
@@ -46,7 +46,7 @@ class AnthropicModelMetadataDirectoryTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testParsesOutputTokenLimitFromModelsApi(): void
     {
@@ -76,7 +76,7 @@ class AnthropicModelMetadataDirectoryTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testModelMetadataSurvivesArrayRoundTrip(): void
     {
@@ -89,7 +89,7 @@ class AnthropicModelMetadataDirectoryTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testModelMetadataFromArrayWithoutLimit(): void
     {
@@ -99,7 +99,7 @@ class AnthropicModelMetadataDirectoryTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testNonPositiveLimitIsTreatedAsUnknown(): void
     {
@@ -110,7 +110,7 @@ class AnthropicModelMetadataDirectoryTest extends TestCase
      * The cached models list holds AnthropicModelMetadata objects, so it must not share a cache key with earlier
      * plugin versions that cache plain ModelMetadata objects.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testUsesVersionedCacheKey(): void
     {

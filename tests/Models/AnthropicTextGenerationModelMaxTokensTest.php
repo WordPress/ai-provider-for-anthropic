@@ -18,14 +18,14 @@ use WordPress\AnthropicAiProvider\Provider\AnthropicProvider;
 /**
  * Tests for the `max_tokens` value sent to the Anthropic API.
  *
- * @since n.e.x.t
+ * @since 1.0.6
  */
 class AnthropicTextGenerationModelMaxTokensTest extends TestCase
 {
     /**
      * Creates a model instance.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @param ModelMetadata $metadata  The model metadata.
      * @param int|null      $maxTokens The configured token limit, or null for none.
@@ -46,7 +46,7 @@ class AnthropicTextGenerationModelMaxTokensTest extends TestCase
     /**
      * Creates Anthropic model metadata with the given output token limit.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @param string   $modelId         The model ID.
      * @param int|null $maxOutputTokens The output token limit, or null if unknown.
@@ -59,7 +59,7 @@ class AnthropicTextGenerationModelMaxTokensTest extends TestCase
     /**
      * Returns the `max_tokens` parameter prepared for the given model.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     private function preparedMaxTokens(AnthropicTextGenerationModel $model): int
     {
@@ -76,7 +76,7 @@ class AnthropicTextGenerationModelMaxTokensTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @return array<string, array{0: ModelMetadata, 1: int}>
      */
@@ -129,7 +129,7 @@ class AnthropicTextGenerationModelMaxTokensTest extends TestCase
     /**
      * @dataProvider dataDefaultMaxTokens
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @param ModelMetadata $metadata The model metadata.
      * @param int           $expected The expected `max_tokens` value.
@@ -140,7 +140,7 @@ class AnthropicTextGenerationModelMaxTokensTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @return array<string, array{0: ModelMetadata, 1: int}>
      */
@@ -160,7 +160,7 @@ class AnthropicTextGenerationModelMaxTokensTest extends TestCase
     /**
      * @dataProvider dataExplicitMaxTokens
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @param ModelMetadata $metadata  The model metadata.
      * @param int           $maxTokens The configured token limit.
@@ -171,7 +171,7 @@ class AnthropicTextGenerationModelMaxTokensTest extends TestCase
     }
 
     /**
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @return array<string, array{0: AnthropicTextGenerationModel, 1: int}>
      */
@@ -196,7 +196,7 @@ class AnthropicTextGenerationModelMaxTokensTest extends TestCase
     /**
      * @dataProvider dataTokenLimitExceptionReportsSentValue
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @param AnthropicTextGenerationModel $model    The model.
      * @param int                          $expected The `max_tokens` value that was sent.

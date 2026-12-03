@@ -78,7 +78,7 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
      * value as their default. It is Anthropic's recommended default for non-streaming requests;
      * larger values make long generations more likely to run into HTTP timeouts.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @var int
      */
@@ -392,7 +392,7 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
      * An explicitly configured limit is always used as is. Otherwise, a default that fits the
      * model is used.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @return int The value for the `max_tokens` parameter.
      */
@@ -409,7 +409,7 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
      * and later models (which all support at least 32K output tokens) get RECOMMENDED_MAX_TOKENS,
      * and any other model, such as a Claude 3 model, gets the safe DEFAULT_MAX_TOKENS.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @return int The default value for the `max_tokens` parameter.
      */
@@ -726,7 +726,7 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
      * definitions (`#/$defs/X`) keep working. References that point into a combinator
      * branch (e.g. `#/oneOf/0/...`) do not resolve after flattening.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @param array<mixed> $schema The tool input schema.
      * @return array<mixed> The schema without top-level combinators.
@@ -778,7 +778,7 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
      * `minProperties` and the like describe one branch, not the merged schema, so
      * lifting them to the root would change its meaning.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @param array<mixed> $schema      The parent schema.
      * @param array<mixed> $branches    The combinator branches.
@@ -867,7 +867,7 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
      * When the parent already declares the property, its schema is combined with the
      * branches' as `allOf`, so neither side silently wins.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @param array<mixed>         $properties   The properties merged so far.
      * @param array<array<mixed>>  $alternatives The branches' schemas, per property name.
@@ -893,7 +893,7 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
     /**
      * Combines schemas for a single property with `anyOf` or `allOf`.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @param array<mixed> $schemas     The schemas to combine.
      * @param bool         $conjunction Whether to require all (`allOf`) or any (`anyOf`).

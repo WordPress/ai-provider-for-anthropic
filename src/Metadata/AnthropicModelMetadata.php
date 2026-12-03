@@ -15,7 +15,7 @@ use WordPress\AiClient\Providers\Models\Enums\CapabilityEnum;
  * Anthropic Models API, so that requests without a configured limit can use a default that fits
  * the model.
  *
- * @since n.e.x.t
+ * @since 1.0.6
  */
 class AnthropicModelMetadata extends ModelMetadata
 {
@@ -29,7 +29,7 @@ class AnthropicModelMetadata extends ModelMetadata
     /**
      * Constructor.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @param string $id The model's unique identifier.
      * @param string $name The model's display name.
@@ -52,7 +52,7 @@ class AnthropicModelMetadata extends ModelMetadata
     /**
      * Returns the maximum value for the `max_tokens` parameter when using this model.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @return int|null The output token limit, or null if unknown.
      */
@@ -64,7 +64,7 @@ class AnthropicModelMetadata extends ModelMetadata
     /**
      * {@inheritDoc}
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public static function getJsonSchema(): array
     {
@@ -83,7 +83,7 @@ class AnthropicModelMetadata extends ModelMetadata
     /**
      * {@inheritDoc}
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function toArray(): array
     {
@@ -96,7 +96,7 @@ class AnthropicModelMetadata extends ModelMetadata
     /**
      * {@inheritDoc}
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public static function fromArray(array $array): self
     {

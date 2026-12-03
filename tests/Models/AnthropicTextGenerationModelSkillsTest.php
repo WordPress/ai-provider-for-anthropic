@@ -46,7 +46,7 @@ class AnthropicTextGenerationModelSkillsTest extends TestCase
     /**
      * Tests that code execution result blocks are ignored and the text still comes through.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      *
      * @dataProvider provideCodeExecutionResultTypes
      *
@@ -80,7 +80,7 @@ class AnthropicTextGenerationModelSkillsTest extends TestCase
     /**
      * Tests that custom option tools are used as-is when there are no other tools.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testCustomToolsAreSentWithoutOtherTools(): void
     {
@@ -99,7 +99,7 @@ class AnthropicTextGenerationModelSkillsTest extends TestCase
     /**
      * Tests that custom option tools are added after function declarations and web search.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testCustomToolsAreAppendedToOtherTools(): void
     {
@@ -120,7 +120,7 @@ class AnthropicTextGenerationModelSkillsTest extends TestCase
     /**
      * Tests that other custom options still may not override generated parameters.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testOtherConflictingCustomOptionsStillThrow(): void
     {
@@ -136,7 +136,7 @@ class AnthropicTextGenerationModelSkillsTest extends TestCase
     /**
      * Tests that continuing a paused turn reuses the container and keeps its skills.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testPausedTurnKeepsSkillsWhenReusingContainer(): void
     {
@@ -161,7 +161,7 @@ class AnthropicTextGenerationModelSkillsTest extends TestCase
     /**
      * Tests that a paused turn without a container option sends the container ID alone.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     public function testPausedTurnSendsContainerIdWhenNoContainerOption(): void
     {

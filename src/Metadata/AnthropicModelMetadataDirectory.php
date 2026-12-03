@@ -55,7 +55,7 @@ class AnthropicModelMetadataDirectory extends AbstractOpenAiCompatibleModelMetad
      * plugin can't unserialize from a persistent object cache. A separate key keeps a downgrade
      * from reading them.
      *
-     * @since n.e.x.t
+     * @since 1.0.6
      */
     protected function getBaseCacheKey(): string
     {
