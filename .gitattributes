@@ -11,6 +11,7 @@ plugin.php export-ignore
 /phpcs.xml.dist export-ignore
 /phpstan.neon.dist export-ignore
 /phpunit.xml.dist export-ignore
+/tests export-ignore
 
 /CHANGELOG.md export-ignore
 /CREDITS.md export-ignore

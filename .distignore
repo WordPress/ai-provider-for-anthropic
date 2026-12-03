@@ -13,4 +13,5 @@
 /phpstan.neon.dist
 /phpunit.xml.dist
 /README.md
+/tests
 /vendor
