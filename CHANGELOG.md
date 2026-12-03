@@ -23,6 +23,7 @@ All notable changes to this project will be documented in this file.  The format
 - Added a global `CODEOWNERS` fallback assigning all files to the maintainers team ([#51](https://github.com/WordPress/ai-provider-for-anthropic/pull/51)).
 - Added maintainer information to the README and contribution guidelines in `CONTRIBUTING.md` ([#52](https://github.com/WordPress/ai-provider-for-anthropic/pull/52)).
 - Added test coverage for HTTP 529 Overloaded and other 5xx responses surfaced as `ServerException` ([#53](https://github.com/WordPress/ai-provider-for-anthropic/pull/53)).
+- Added Dependabot updates for GitHub Actions and Composer, plus dependency review and WordPress Plugin Check workflows ([#60](https://github.com/WordPress/ai-provider-for-anthropic/pull/60)).
 
 ## [1.0.5] - 2026-10-01
 ### Changed
