@@ -518,15 +518,19 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
         $type = $part->getType();
         if ($type->isText()) {
             if ($part->getChannel()->isThought()) {
-                $thinkingData = [
-                    'type' => 'thinking',
-                    'thinking' => $part->getText(),
-                ];
+                // Anthropic requires the opaque `signature` whenever a thinking
+                // block is echoed back. Unsigned thought parts must be omitted —
+                // sending thinking without signature yields 400.
+                //
                 $signature = $this->getMessagePartThoughtSignature($part);
-                if ($signature !== null) {
-                    $thinkingData['signature'] = $signature;
+                if ($signature === null) {
+                    return null;
                 }
-                return $thinkingData;
+                return [
+                    'type' => 'thinking',
+                    'thinking' => $part->getText() ?? '',
+                    'signature' => $signature,
+                ];
             }
             return [
                 'type' => 'text',
@@ -1105,7 +1109,8 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
                 }
                 return new MessagePart($partData['text']);
             case 'thinking':
-                if (!isset($partData['thinking']) || !is_string($partData['thinking'])) {
+                // `thinking` may be empty when display is "omitted"; signature still required.
+                if (!array_key_exists('thinking', $partData) || !is_string($partData['thinking'])) {
                     throw new InvalidArgumentException('Part has an invalid thinking shape.');
                 }
                 /*
