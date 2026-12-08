@@ -521,7 +521,6 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
                 // Anthropic requires the opaque `signature` whenever a thinking
                 // block is echoed back. Unsigned thought parts must be omitted —
                 // sending thinking without signature yields 400.
-                //
                 $signature = $this->getMessagePartThoughtSignature($part);
                 if ($signature === null) {
                     return null;
