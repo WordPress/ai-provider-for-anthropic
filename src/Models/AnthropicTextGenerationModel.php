@@ -1109,8 +1109,7 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
                 }
                 return new MessagePart($partData['text']);
             case 'thinking':
-                // `thinking` may be empty when display is "omitted"; signature still required.
-                if (!array_key_exists('thinking', $partData) || !is_string($partData['thinking'])) {
+                if (!isset($partData['thinking']) || !is_string($partData['thinking'])) {
                     throw new InvalidArgumentException('Part has an invalid thinking shape.');
                 }
                 /*
