@@ -451,10 +451,7 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
 
                 return [
                 'role' => $this->getMessageRoleString($message->getRole()),
-                'content' => array_values(array_filter(array_map(
-                    [$this, 'getMessagePartData'],
-                    $message->getParts()
-                ))),
+                'content' => $content,
                 ];
             },
             $messages
@@ -472,6 +469,7 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
      * block is kept if it is the only content left, so that a message never ends up empty.
      *
      * @since 1.0.5
+     * @deprecated n.e.x.t No longer called: getMessagePartData() omits thought parts without a signature.
      *
      * @param list<array<string, mixed>> $content The prepared content blocks.
      * @return list<array<string, mixed>> The content blocks to send.
