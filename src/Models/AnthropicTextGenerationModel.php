@@ -442,20 +442,45 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
      */
     protected function prepareMessagesParam(array $messages): array
     {
-        return array_map(
-            function (Message $message): array {
-                $content = array_values(array_filter(array_map(
-                    [$this, 'getMessagePartData'],
-                    $message->getParts()
-                )));
+        $messagesParam = [];
+        foreach ($messages as $message) {
+            $content = array_values(array_filter(array_map(
+                [$this, 'getMessagePartData'],
+                $message->getParts()
+            )));
 
-                return [
+            // A message whose only content was unsigned thinking would be sent empty, which the
+            // API rejects. Leave it out; the API merges the consecutive same-role turns around it.
+            if ($content === [] && $this->hasThoughtPart($message)) {
+                continue;
+            }
+
+            $messagesParam[] = [
                 'role' => $this->getMessageRoleString($message->getRole()),
                 'content' => $content,
-                ];
-            },
-            $messages
-        );
+            ];
+        }
+
+        return $messagesParam;
+    }
+
+    /**
+     * Checks whether a message contains a thought part.
+     *
+     * @since n.e.x.t
+     *
+     * @param Message $message The message to check.
+     * @return bool True if the message contains a thought part, false otherwise.
+     */
+    protected function hasThoughtPart(Message $message): bool
+    {
+        foreach ($message->getParts() as $part) {
+            if ($part->getChannel()->isThought()) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

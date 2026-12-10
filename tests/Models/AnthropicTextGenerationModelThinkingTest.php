@@ -65,6 +65,44 @@ class AnthropicTextGenerationModelThinkingTest extends TestCase
     }
 
     /**
+     * Tests that a model message whose only part is an unsigned thought is left out, rather
+     * than sent with empty content.
+     *
+     * @since n.e.x.t
+     */
+    public function testMessageWithOnlyAnUnsignedThoughtIsOmitted(): void
+    {
+        $messages = $this->sentMessages([
+            new UserMessage([new MessagePart('Question.')]),
+            new ModelMessage([new MessagePart('Reasoning.', MessagePartChannelEnum::thought())]),
+            new UserMessage([new MessagePart('Follow-up.')]),
+        ]);
+
+        $this->assertSame(
+            [
+                ['role' => 'user', 'content' => [['type' => 'text', 'text' => 'Question.']]],
+                ['role' => 'user', 'content' => [['type' => 'text', 'text' => 'Follow-up.']]],
+            ],
+            $messages
+        );
+    }
+
+    /**
+     * Tests that a model message without parts is still sent as before.
+     *
+     * @since n.e.x.t
+     */
+    public function testEmptyFinalModelMessageIsKept(): void
+    {
+        $messages = $this->sentMessages([
+            new UserMessage([new MessagePart('Question.')]),
+            new ModelMessage([]),
+        ]);
+
+        $this->assertSame(['role' => 'assistant', 'content' => []], $messages[1] ?? null);
+    }
+
+    /**
      * Sends a conversation with the given model message as history, and returns the content
      * blocks the request carried for that message.
      *
@@ -72,6 +110,23 @@ class AnthropicTextGenerationModelThinkingTest extends TestCase
      * @return mixed The content blocks sent for the message.
      */
     private function sentContent(Message $message)
+    {
+        $messages = $this->sentMessages([
+            new UserMessage([new MessagePart('Question.')]),
+            $message,
+            new UserMessage([new MessagePart('Follow-up.')]),
+        ]);
+
+        return $messages[1]['content'] ?? null;
+    }
+
+    /**
+     * Sends a conversation and returns the `messages` parameter of the request.
+     *
+     * @param list<Message> $prompt The conversation to send.
+     * @return mixed The messages sent.
+     */
+    private function sentMessages(array $prompt)
     {
         $model = new AnthropicTextGenerationModel(
             new ModelMetadata('claude-test', 'Claude Test', [], []),
@@ -108,13 +163,9 @@ class AnthropicTextGenerationModelThinkingTest extends TestCase
             }
         );
 
-        $model->generateTextResult([
-            new UserMessage([new MessagePart('Question.')]),
-            $message,
-            new UserMessage([new MessagePart('Follow-up.')]),
-        ]);
+        $model->generateTextResult($prompt);
 
         $this->assertCount(1, $sentRequests);
-        return $sentRequests[0]['messages'][1]['content'] ?? null;
+        return $sentRequests[0]['messages'] ?? null;
     }
 }
