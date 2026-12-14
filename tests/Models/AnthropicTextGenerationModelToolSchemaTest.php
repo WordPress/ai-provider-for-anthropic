@@ -71,6 +71,51 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
     }
 
     /**
+     * Prepares tools on a subclass that overrides the SDK schema hook.
+     *
+     * The hook exists in PHP AI Client 1.5.1 and later; on older versions the
+     * subclass simply defines the method itself, which prepareToolsParam()
+     * still picks up through its method_exists() guard.
+     *
+     * @since n.e.x.t
+     *
+     * @param FunctionDeclaration       $declaration    The declaration.
+     * @param array<string, mixed>|null $adjustedSchema The schema the hook returns.
+     * @return array<int, array<string, mixed>>
+     */
+    private function prepareToolsWithHookOverride(
+        FunctionDeclaration $declaration,
+        ?array $adjustedSchema
+    ): array {
+        $model = new class (
+            new ModelMetadata('claude-test', 'Claude Test', [], []),
+            AnthropicProvider::metadata()
+        ) extends AnthropicTextGenerationModel {
+            /**
+             * The schema the hook returns.
+             *
+             * @var array<string, mixed>|null
+             */
+            public ?array $adjustedSchema = null;
+
+            protected function prepareFunctionParametersForRequest(
+                FunctionDeclaration $functionDeclaration
+            ): ?array {
+                return $this->adjustedSchema;
+            }
+        };
+        $model->adjustedSchema = $adjustedSchema;
+
+        $method = new ReflectionMethod(AnthropicTextGenerationModel::class, 'prepareToolsParam');
+        $method->setAccessible(true);
+
+        /** @var array<int, array<string, mixed>> $result */
+        $result = $method->invoke($model, [$declaration], null);
+
+        return $result;
+    }
+
+    /**
      * Asserts the flattened schema has no root combinator and is stable.
      *
      * @since 1.0.6
@@ -501,5 +546,51 @@ class AnthropicTextGenerationModelToolSchemaTest extends TestCase
         );
         $this->assertArrayHasKey('regular_price', $schema['properties']);
         $this->assertArrayHasKey('attributes', $schema['properties']);
+    }
+
+    /**
+     * @since n.e.x.t
+     */
+    public function testHookAdjustedSchemaReachesInputSchema(): void
+    {
+        $adjusted = $this->obj('adjusted');
+        $tools = $this->prepareToolsWithHookOverride(
+            new FunctionDeclaration('tool', 'A tool.', $this->obj('original')),
+            $adjusted
+        );
+
+        $this->assertSame($adjusted, $tools[0]['input_schema']);
+    }
+
+    /**
+     * @since n.e.x.t
+     */
+    public function testHookReturningNullYieldsEmptyObjectSchema(): void
+    {
+        $tools = $this->prepareToolsWithHookOverride(
+            new FunctionDeclaration('tool', 'A tool.', $this->obj('original')),
+            null
+        );
+
+        $this->assertEquals(
+            ['type' => 'object', 'properties' => new stdClass()],
+            $tools[0]['input_schema']
+        );
+    }
+
+    /**
+     * @since n.e.x.t
+     */
+    public function testHookSchemaStillGetsTopLevelCombinatorsFlattened(): void
+    {
+        $tools = $this->prepareToolsWithHookOverride(
+            new FunctionDeclaration('tool', 'A tool.', $this->obj('original')),
+            ['oneOf' => [$this->obj('a'), $this->obj('b')]]
+        );
+
+        $schema = $tools[0]['input_schema'];
+        $this->assertArrayNotHasKey('oneOf', $schema);
+        $this->assertSame('object', $schema['type']);
+        $this->assertSame(['a', 'b'], array_keys($schema['properties']));
     }
 }

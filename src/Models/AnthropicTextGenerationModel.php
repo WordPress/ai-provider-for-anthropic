@@ -696,11 +696,21 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
         if (is_array($functionDeclarations)) {
             foreach ($functionDeclarations as $functionDeclaration) {
                 /*
-                 * Anthropic requires input_schema to always be present, even for
-                 * functions with no parameters. Use an empty object schema in that case.
+                 * Route the schema through the SDK hook so subclasses can adjust it
+                 * (for example based on the declaration annotations) before it is sent.
+                 * The hook was added in PHP AI Client 1.5.1, while this plugin still
+                 * supports ^1.3.1, so fall back to the raw parameters on older versions.
+                 * The guard can be dropped once the minimum is raised to 1.5.1.
                  */
-                $inputSchema = $functionDeclaration->getParameters();
+                /** @var array<string, mixed>|null $inputSchema */
+                $inputSchema = method_exists($this, 'prepareFunctionParametersForRequest')
+                    ? $this->prepareFunctionParametersForRequest($functionDeclaration)
+                    : $functionDeclaration->getParameters();
                 if ($inputSchema === null) {
+                    /*
+                     * Anthropic requires input_schema to always be present, even for
+                     * functions with no parameters. Use an empty object schema in that case.
+                     */
                     $inputSchema = [
                         'type' => 'object',
                         'properties' => new \stdClass(),
