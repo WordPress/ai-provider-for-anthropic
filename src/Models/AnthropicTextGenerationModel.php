@@ -111,8 +111,6 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
     {
         $httpTransporter = $this->getHttpTransporter();
 
-        $params = $this->prepareGenerateTextParams($prompt);
-
         $headers = ['Content-Type' => 'application/json'];
 
         // Add beta header for structured outputs if JSON schema output is requested.
@@ -120,6 +118,20 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
         if ('application/json' === $config->getOutputMimeType() && $config->getOutputSchema()) {
             $headers['anthropic-beta'] = 'structured-outputs-2025-11-13';
         }
+
+        // Send the user profile ID custom option as a header instead of in the request body.
+        $customOptions = $config->getCustomOptions();
+        if (array_key_exists('user_profile_id', $customOptions)) {
+            $userProfileId = $customOptions['user_profile_id'];
+            if (!is_string($userProfileId) || '' === trim($userProfileId)) {
+                throw new InvalidArgumentException(
+                    'The "user_profile_id" custom option must be a non-empty string.'
+                );
+            }
+            $headers['anthropic-user-profile-id'] = $userProfileId;
+        }
+
+        $params = $this->prepareGenerateTextParams($prompt);
 
         /*
          * When a server-side tool (such as web search) makes a turn run long, the API returns
@@ -358,6 +370,10 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
          */
         $customOptions = $config->getCustomOptions();
         foreach ($customOptions as $key => $value) {
+            // Sent as the "anthropic-user-profile-id" header instead of in the request body.
+            if ('user_profile_id' === $key) {
+                continue;
+            }
             /*
              * Extra tools (such as the code execution tool needed by Agent Skills) are added
              * alongside the function declarations and web search tool rather than replacing them.
