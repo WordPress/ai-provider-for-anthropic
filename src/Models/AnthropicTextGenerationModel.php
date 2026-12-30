@@ -235,7 +235,10 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
             throw new RuntimeException('No response received from API.');
         }
 
-        $lastResponseData['content'] = $this->mergeTextBlocks($accumulatedContent);
+        // A response without a content array is left as is, so that parsing it reports the problem.
+        if ($accumulatedContent !== [] || is_array($lastResponseData['content'] ?? null)) {
+            $lastResponseData['content'] = $this->mergeTextBlocks($accumulatedContent);
+        }
         if ($accumulatedThinkingTokens !== null) {
             $accumulatedUsage['output_tokens_details'] = [
                 'thinking_tokens' => $accumulatedThinkingTokens,
@@ -443,15 +446,20 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
     protected function prepareMessagesParam(array $messages): array
     {
         $messagesParam = [];
-        foreach ($messages as $message) {
+        $lastIndex = count($messages) - 1;
+        foreach (array_values($messages) as $index => $message) {
             $content = array_values(array_filter(array_map(
                 [$this, 'getMessagePartData'],
                 $message->getParts()
             )));
 
             // A message whose only content was unsigned thinking would be sent empty, which the
-            // API rejects. Leave it out; the API merges the consecutive same-role turns around it.
-            if ($content === [] && $this->hasThoughtPart($message)) {
+            // API rejects. The same goes for the empty message of a response without content, unless
+            // it is the last one. Leave them out; the API merges the consecutive same-role turns around them.
+            if (
+                $content === [] &&
+                ($this->hasThoughtPart($message) || ($message->getRole()->isModel() && $index !== $lastIndex))
+            ) {
                 continue;
             }
 
@@ -984,7 +992,12 @@ class AnthropicTextGenerationModel extends AbstractApiBasedModel implements Text
      */
     protected function parseResponseDataToGenerativeAiResult(array $responseData): GenerativeAiResult
     {
-        if (!isset($responseData['content']) || !$responseData['content']) {
+        /*
+         * The content is an empty array when nothing was generated, e.g. when the request was declined before any
+         * output, or when Claude had nothing to add after a tool result. That results in a message without parts,
+         * and the finish reason tells the caller why.
+         */
+        if (!isset($responseData['content'])) {
             throw ResponseException::fromMissingData($this->providerMetadata()->getName(), 'content');
         }
         if (!is_array($responseData['content']) || !array_is_list($responseData['content'])) {

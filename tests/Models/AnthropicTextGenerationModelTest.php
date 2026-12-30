@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace WordPress\AnthropicAiProvider\Tests\Models;
 
 use PHPUnit\Framework\TestCase;
+use WordPress\AiClient\Common\Exception\TokenLimitReachedException;
 use WordPress\AiClient\Messages\DTO\MessagePart;
 use WordPress\AiClient\Messages\DTO\UserMessage;
 use WordPress\AiClient\Providers\DTO\ProviderMetadata;
@@ -14,6 +15,7 @@ use WordPress\AiClient\Providers\Http\DTO\ApiKeyRequestAuthentication;
 use WordPress\AiClient\Providers\Http\DTO\Request;
 use WordPress\AiClient\Providers\Http\DTO\RequestOptions;
 use WordPress\AiClient\Providers\Http\DTO\Response;
+use WordPress\AiClient\Providers\Http\Exception\ResponseException;
 use WordPress\AiClient\Providers\Models\DTO\ModelMetadata;
 use WordPress\AiClient\Results\DTO\GenerativeAiResult;
 use WordPress\AnthropicAiProvider\Models\AnthropicTextGenerationModel;
@@ -111,6 +113,93 @@ class AnthropicTextGenerationModelTest extends TestCase
             ['web_search_requests' => 3, 'web_fetch_requests' => 4],
             $result->getAdditionalData()['server_tool_use'] ?? null
         );
+    }
+
+    /**
+     * Tests that a response without generated content leads to a result with the reason for it.
+     *
+     * @since n.e.x.t
+     *
+     * @dataProvider dataResponsesWithoutContent
+     *
+     * @param string $stopReason   The stop reason of the response.
+     * @param string $finishReason The expected finish reason.
+     */
+    public function testResponseWithoutContentHasFinishReason(string $stopReason, string $finishReason): void
+    {
+        $response = $this->responseData($stopReason, null);
+        $response['content'] = [];
+        $response['stop_details'] = ['type' => $stopReason];
+
+        $result = $this->generateWithResponses([$response]);
+
+        $candidate = $result->getCandidates()[0];
+        $this->assertSame([], $candidate->getMessage()->getParts());
+        $this->assertSame($finishReason, $candidate->getFinishReason()->value);
+        $this->assertSame(10, $result->getTokenUsage()->getPromptTokens());
+        $this->assertSame(['type' => $stopReason], $result->getAdditionalData()['stop_details'] ?? null);
+    }
+
+    /**
+     * Data provider for responses without generated content.
+     *
+     * @return array<string, array{string, string}> The stop reason and the expected finish reason.
+     */
+    public function dataResponsesWithoutContent(): array
+    {
+        return [
+            'declined before any output' => ['refusal', 'content_filter'],
+            'nothing to add' => ['end_turn', 'stop'],
+        ];
+    }
+
+    /**
+     * Tests that the token limit is reported when it was reached before any content was generated.
+     *
+     * @since n.e.x.t
+     */
+    public function testTokenLimitIsReportedWithoutContent(): void
+    {
+        $response = $this->responseData('max_tokens', null);
+        $response['content'] = [];
+
+        $this->expectException(TokenLimitReachedException::class);
+
+        $this->generateWithResponses([$response]);
+    }
+
+    /**
+     * Tests that a response that has no content array at all is still reported as invalid.
+     *
+     * @since n.e.x.t
+     *
+     * @dataProvider dataInvalidContent
+     *
+     * @param mixed  $content The content of the response.
+     * @param string $message The expected error message.
+     */
+    public function testInvalidContentIsRejected($content, string $message): void
+    {
+        $response = $this->responseData('end_turn', null);
+        $response['content'] = $content;
+
+        $this->expectException(ResponseException::class);
+        $this->expectExceptionMessage($message);
+
+        $this->generateWithResponses([$response]);
+    }
+
+    /**
+     * Data provider for invalid content.
+     *
+     * @return array<string, array{mixed, string}> The content and the expected error message.
+     */
+    public function dataInvalidContent(): array
+    {
+        return [
+            'no content' => [null, 'Missing the "content" key'],
+            'text instead of a list' => ['Hi', 'Invalid "content" key'],
+        ];
     }
 
     /**

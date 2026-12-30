@@ -103,6 +103,29 @@ class AnthropicTextGenerationModelThinkingTest extends TestCase
     }
 
     /**
+     * Tests that a model message without parts is left out when the conversation goes on, since
+     * the API only accepts empty content in the last message.
+     *
+     * @since n.e.x.t
+     */
+    public function testEmptyModelMessageInHistoryIsOmitted(): void
+    {
+        $messages = $this->sentMessages([
+            new UserMessage([new MessagePart('Question.')]),
+            new ModelMessage([]),
+            new UserMessage([new MessagePart('Follow-up.')]),
+        ]);
+
+        $this->assertSame(
+            [
+                ['role' => 'user', 'content' => [['type' => 'text', 'text' => 'Question.']]],
+                ['role' => 'user', 'content' => [['type' => 'text', 'text' => 'Follow-up.']]],
+            ],
+            $messages
+        );
+    }
+
+    /**
      * Sends a conversation with the given model message as history, and returns the content
      * blocks the request carried for that message.
      *
